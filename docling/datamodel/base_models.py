@@ -44,6 +44,8 @@ class InputFormat(str, Enum):
     XML_USPTO = "xml_uspto"
     XML_JATS = "xml_jats"
     JSON_DOCLING = "json_docling"
+    AUDIO = "audio"
+    VIDEO = "video"
 
 
 class OutputFormat(str, Enum):
@@ -67,6 +69,8 @@ FormatToExtensions: Dict[InputFormat, List[str]] = {
     InputFormat.XLSX: ["xlsx"],
     InputFormat.XML_USPTO: ["xml", "txt"],
     InputFormat.JSON_DOCLING: ["json"],
+    InputFormat.AUDIO: ["mp3", "wav", "m4a", "flac", "ogg", "aac", "wma"],
+    InputFormat.VIDEO: ["mp4", "avi", "mkv", "mov", "wmv", "flv", "webm", "m4v"],
 }
 
 FormatToMimeType: Dict[InputFormat, List[str]] = {
@@ -97,6 +101,24 @@ FormatToMimeType: Dict[InputFormat, List[str]] = {
     ],
     InputFormat.XML_USPTO: ["application/xml", "text/plain"],
     InputFormat.JSON_DOCLING: ["application/json"],
+    InputFormat.AUDIO: [
+        "audio/mpeg",
+        "audio/wav",
+        "audio/mp4",
+        "audio/flac",
+        "audio/ogg",
+        "audio/aac",
+        "audio/x-ms-wma",
+    ],
+    InputFormat.VIDEO: [
+        "video/mp4",
+        "video/x-msvideo",
+        "video/x-matroska",
+        "video/quicktime",
+        "video/x-ms-wmv",
+        "video/x-flv",
+        "video/webm",
+    ],
 }
 
 MimeTypeToFormat: dict[str, list[InputFormat]] = {
